@@ -139,23 +139,25 @@ Download the client from the corresponding repo → extract and replace the orig
 #### Linux / macOS
 
 ```bash
-# 社区版（国际版）下载，按平台选择 / Download the Community Edition (international), pick your platform
-wget https://github.com/tcef/aegis-crypto-Community/releases/download/v0.1.0/aegis-free-international-0.1.0-linux-x64.tar.gz
-# macOS (Apple Silicon):  .../aegis-free-international-0.1.0-macos-arm64.tar.gz
-# macOS (Intel):          .../aegis-free-international-0.1.0-macos-x64.tar.gz
+# 社区版（国际版）下载，链接始终指向最新版本 / Download the Community Edition (international); the link always points to the latest release
+wget https://github.com/tcef/aegis-crypto-Community/releases/latest/download/aegis-free-international-linux-x64.tar.gz
+# macOS (Apple Silicon):  .../aegis-free-international-macos-arm64.tar.gz
+# macOS (Intel):          .../aegis-free-international-macos-x64.tar.gz
 
 # 解压 / Extract
-tar -xzf aegis-free-international-0.1.0-linux-x64.tar.gz
+tar -xzf aegis-free-international-linux-x64.tar.gz
 
 # 进入目录，二进制名为 aegis / Enter the directory; the binary is named aegis
-cd aegis-free-international-0.1.0-linux-x64/
+cd aegis-free-international-linux-x64/
 ./aegis version
 ```
+
+> 📦 当前发布平台 / Currently published: **Linux x64**。Windows / macOS 安装包将在后续版本提供（命令保持不变，届时自动生效）/ Windows and macOS packages are coming soon — the commands below will work automatically once published.
 
 #### Windows
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/tcef/aegis-crypto-Community/releases/download/v0.1.0/aegis-free-international-0.1.0-windows-x64.zip -OutFile aegis.zip
+Invoke-WebRequest -Uri https://github.com/tcef/aegis-crypto-Community/releases/latest/download/aegis-free-international-windows-x64.zip -OutFile aegis.zip
 Expand-Archive aegis.zip
 ```
 
@@ -369,12 +371,12 @@ jobs:
 
       - name: Download AEGIS
         run: |
-          wget https://github.com/tcef/aegis-crypto-Community/releases/download/v0.1.0/aegis-free-international-0.1.0-linux-x64.tar.gz
-          tar -xzf aegis-free-international-0.1.0-linux-x64.tar.gz
+          wget https://github.com/tcef/aegis-crypto-Community/releases/latest/download/aegis-free-international-linux-x64.tar.gz
+          tar -xzf aegis-free-international-linux-x64.tar.gz
 
       - name: Encrypt model
         run: |
-          ./aegis-free-international-0.1.0-linux-x64/aegis encrypt model_dir model_encrypted \
+          ./aegis-free-international-linux-x64/aegis encrypt model_dir model_encrypted \
             --generate-key key.keywrap --force
 
       - name: Upload encrypted model
