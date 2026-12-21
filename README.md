@@ -3,10 +3,9 @@
 社区版 · 免费使用 — 专为 AI 模型设计的加密保护与安全部署工具
 Community Edition · Free — encryption protection and secure deployment for AI models
 
-> 📮 反馈与订阅 / Feedback & Subscribe：aegiscrypto@139.com 
+> 📮 反馈与订阅 / Feedback & Subscribe：aegiscrypto@139.com
 
-> ⚠️ **内测版本 / Beta**：当前为内测版本，部分模型尚未经过充分压力测试；如遇问题，欢迎通过上方邮箱反馈。
-> **Beta release**: This is a beta version. Some models have not been fully stress-tested. If you encounter issues, feedback is welcome via the email above.
+
 
 ## 🔐 产品说明 / Product Overview
 
@@ -139,7 +138,7 @@ Download the client from the corresponding repo → extract and replace the orig
 #### Linux / macOS
 
 ```bash
-# 社区版（国际版）下载，链接始终指向最新版本 / Download the Community Edition (international); the link always points to the latest release
+# 社区版（国际版）下载，按平台选择 / Download the Community Edition (international), pick your platform
 wget https://github.com/tcef/aegis-crypto-Community/releases/latest/download/aegis-free-international-linux-x64.tar.gz
 # macOS (Apple Silicon):  .../aegis-free-international-macos-arm64.tar.gz
 # macOS (Intel):          .../aegis-free-international-macos-x64.tar.gz
@@ -151,8 +150,6 @@ tar -xzf aegis-free-international-linux-x64.tar.gz
 cd aegis-free-international-linux-x64/
 ./aegis version
 ```
-
-> 📦 当前发布平台 / Currently published: **Linux x64**。Windows / macOS 安装包将在后续版本提供（命令保持不变，届时自动生效）/ Windows and macOS packages are coming soon — the commands below will work automatically once published.
 
 #### Windows
 
@@ -178,7 +175,7 @@ After extracting, launch the graphical interface (same login session; the CLI ca
 #### 1. 加密模型 / Encrypt a model
 
 ```bash
-# 加密并生成密钥（推荐：口令保护，交互式输入两次口令）/ Encrypt & generate a key (recommended: passphrase-protected; enter it twice)
+# 加密并生成密钥（推荐：密码保护，交互式输入两次密码）/ Encrypt & generate a key (recommended: password-protected; enter it twice)
 ./aegis encrypt ~/models/<模型目录> ~/aegis_models/<模型>_encrypted \
   --generate-key ~/aegis_models/<模型>.keywrap --force
 
@@ -204,13 +201,30 @@ After extracting, launch the graphical interface (same login session; the CLI ca
 ./aegis diagnose    # 诊断输出（脱敏，用于问题定位）/ Redacted diagnostics for troubleshooting
 ```
 
+### 加密方式选择 / Choosing an Encryption Mode
+
+AEGIS 提供智能加密与标准加密两种方式，均采用相同的加密算法与密钥保护，均支持硬件绑定。
+AEGIS offers smart encryption and standard encryption. Both use the same encryption algorithms and key protection, and both support hardware binding.
+
+**推荐统一使用智能加密 + 智能部署**：部署时按需还原正在使用的片段、用后即释放，内存占用更低，并支持按部署环境选择加载模式（strict / pinned / resident）。
+**Smart encryption + smart deployment is recommended for everyone**: only the parts in use are restored during deployment and released afterwards, with lower memory usage and selectable loading modes (strict / pinned / resident).
+
+标准加密仅在快速验证、或对加密耗时敏感时作为备选使用。
+Standard encryption is a fallback for quick validation or when encryption time is critical.
+
+| 对比项 / Item | 智能加密 ⭐ 推荐默认 / Smart ⭐ recommended | 标准加密（备选）/ Standard (fallback) |
+|---|---|---|
+| 部署时内存占用 / Deploy memory | 低（按需加载）/ Low (on-demand) | 高（整体载入）/ High (loaded whole) |
+| 加载模式 / Loading modes | strict / pinned / resident 三档 / 3 modes | 不支持 / Not supported |
+| 加密 / 解密速度 / Encrypt/decrypt speed | 稍慢（需建立索引）/ Slightly slower (indexing) | 快 / Fast |
+
 ## 🚀 部署与推理服务 / Deployment & Inference
 
 AEGIS 的核心价值在于「加密 → 部署 → 安全调用」一条龙：加密产物可直接交给推理服务加载，模型数据在内存中解密、不落盘。
 AEGIS's core value is the end-to-end "encrypt → deploy → secure serving" flow: encrypted artifacts are loaded directly by the inference service, and model data is decrypted in memory without touching disk.
 
 ```bash
-# 1) 加密并生成密钥（口令交互式输入两次）/ Encrypt & generate a key (enter the passphrase twice)
+# 1) 加密并生成密钥（密码交互式输入两次）/ Encrypt & generate a key (enter the password twice)
 ./aegis encrypt ~/models/<模型目录> ~/aegis_models/<模型>_encrypted \
   --generate-key ~/aegis_models/<模型>.keywrap --force
 
@@ -329,7 +343,7 @@ RUN pip install "/opt/aegis-python/aegis_crypto-*.whl[serve]" && \
 COPY <模型>_encrypted /models/
 COPY <模型>.keywrap /run/secrets/
 
-# 启动推理服务（口令经 Docker Secret 注入）/ Start the inference service (passphrase via Docker Secret)
+# 启动推理服务（密码经 Docker Secret 注入）/ Start the inference service (password via Docker Secret)
 CMD ./aegis serve /models/ --keywrap /run/secrets/<模型>.keywrap \
     --password-file /run/secrets/<模型>_pass --host 0.0.0.0
 ```
@@ -338,8 +352,8 @@ CMD ./aegis serve /models/ --keywrap /run/secrets/<模型>.keywrap \
 # 构建镜像 / Build the image
 docker build -t my-model-service .
 
-# 运行容器（口令通过 Docker Secret 挂载为文件）/ Run (passphrase mounted as a Docker Secret file)
-docker secret create model_pass <(echo "your-passphrase")
+# 运行容器（密码通过 Docker Secret 挂载为文件）/ Run (password mounted as a Docker Secret file)
+docker secret create model_pass <(echo "your-password")
 docker service create --name model-service --secret model_pass my-model-service
 ```
 
@@ -416,8 +430,8 @@ jobs:
 
 ### Q: 密钥丢失了怎么办？/ What if I lose the key?
 
-**A:** 很遗憾，如果密钥（`.keywrap` 文件）及其口令都丢失，将无法恢复加密的模型。请务必妥善保管，建议：
-**A:** Unfortunately, if both the key (`.keywrap` file) and its passphrase are lost, the encrypted model cannot be recovered. Keep them safe and consider:
+**A:** 很遗憾，如果密钥（`.keywrap` 文件）及其密码都丢失，将无法恢复加密的模型。请务必妥善保管，建议：
+**A:** Unfortunately, if both the key (`.keywrap` file) and its password are lost, the encrypted model cannot be recovered. Keep them safe and consider:
 - 将密钥备份到安全的位置 / Back up the key to a secure location
 - 使用密钥管理系统（如 AWS KMS、Azure Key Vault）/ Use a key management system (e.g. AWS KMS, Azure Key Vault)
 - 不要将密钥提交到版本控制系统 / Never commit keys to version control
@@ -438,7 +452,7 @@ jobs:
 ### ✅ 安全可靠 / Secure & Reliable
 - **完整性验证 / Integrity verification**：SHA-256 哈希验证，确保解密后文件完整无损 / SHA-256 hash verification ensures the decrypted file is intact
 - **中断恢复 / Interruption recovery**：支持 Ctrl+C 安全中断，自动清理临时文件 / Safe Ctrl+C interruption with automatic temp-file cleanup
-- **密钥保护 / Key protection**：密钥经口令包装加密保存，支持硬件绑定 / Keys are passphrase-wrapped and can be hardware-bound
+- **密钥保护 / Key protection**：密钥经密码包装加密保存，支持硬件绑定 / Keys are password-wrapped and can be hardware-bound
 
 ### ✅ 性能优异 / High Performance
 - **高速加解密 / Fast**：AES-256-GCM 硬件加速 / AES-256-GCM with hardware acceleration
@@ -484,8 +498,8 @@ Reference timings for the Community Edition on a common setup (actual speed depe
 
 遇到问题、功能建议或订阅专业版 / 企业版，欢迎邮件联系或提交 Issue / Found a bug, have a feature idea, or want to subscribe to Pro / Enterprise? Email us or open an issue:
 
-- 📮 国内用户 / China：aegiscrypto@163.com
-- 📮 国际用户 / International：aegiscrypto@zohomail.com
+- 📮 国内用户 / China：aegiscrypto@139.com
+- 📮 国际用户 / International：aegiscrypto@139.com
 - 🐛 [报告 Bug / Report a bug](https://github.com/tcef/aegis-crypto-Community/issues/new?template=bug_report.md)
 - 💡 [功能建议 / Feature request](https://github.com/tcef/aegis-crypto-Community/issues/new?template=feature_request.md)
 
