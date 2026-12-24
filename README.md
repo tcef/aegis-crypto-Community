@@ -3,7 +3,9 @@
 社区版 · 免费使用 — 专为 AI 模型设计的加密保护与安全部署工具
 Community Edition · Free — encryption protection and secure deployment for AI models
 
-> 📮 反馈与订阅 / Feedback & Subscribe：aegiscrypto@139.com
+> 💬 **反馈与交流 / Feedback & Discussion**
+> 📮 邮箱 Email：aegiscrypto@139.com
+> 🐛 提交 Issue / Open an issue：[报告 Bug / Report bug](https://github.com/tcef/aegis-crypto-Community/issues/new?template=bug_report.md) · [功能建议 / Feature request](https://github.com/tcef/aegis-crypto-Community/issues/new?template=feature_request.md)
 
 
 
