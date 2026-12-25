@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 文档
+    url: https://github.com/tcef/aegis-crypto-Community#readme
+    about: 查看快速开始指南和常见问题
+  - name: 💬 讨论
+    url: https://github.com/tcef/aegis-crypto-Community/discussions
+    about: 提问、分享经验、与其他用户交流

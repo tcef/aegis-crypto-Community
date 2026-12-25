@@ -9,52 +9,7 @@ Community Edition · Free — encryption protection and secure deployment for AI
 
 
 
-## 🔐 产品说明 / Product Overview
-
-### 产品定位 / Positioning
-
-大模型从训练、微调到上线，需要投入大量算力、数据与时间，模型文件本身即是企业与开发者的核心资产。然而模型文件一旦被拷贝或泄露，投入即付诸东流。AEGIS 是一款面向 **AI 模型资产安全保护** 的工具，通过加密保护、安全部署与授权管理，让模型资产从存储、传输到部署的**全链路**都处于保护之下，防止未授权访问、复制与盗用。
-Training, fine-tuning, and shipping a large model demands enormous compute, data, and time; the model file itself is the core asset. AEGIS is an **AI model asset security protection** tool that keeps that asset protected across storage, transfer, and deployment — against unauthorized access, copying, and theft.
-
-### 核心能力 / Core Capabilities
-
-**1. 模型资产加密保护 / Model encryption**
-对 AI 模型文件进行加密。加密后的模型无法被未授权方读取、加载或使用——即使文件被拷贝或窃取，没有密钥也无法还原。从源头杜绝模型资产的盗用与泄露。
-Encrypts model files so unauthorized parties cannot read, load, or use them — even if copied, the model cannot be restored without the key.
-
-**2. 安全部署与推理 / Secure deployment & inference**
-加密后的模型可直接交给推理服务加载，运行时在内存中完成还原、不写入磁盘，避免部署环节的泄露风险。推理服务兼容主流调用接口，可直接接入现有业务。
-Encrypted models load directly into the inference service; restoration happens in memory without touching disk. The service is compatible with mainstream calling interfaces.
-
-**3. 授权分级管理 / License & tiering**
-通过许可证控制使用权限，分为免费版、专业版、企业版三档，按档位开放 GPU 数量、部署节点、模型体量、水印等能力。许可证绑定设备，换机需重新授权，有效防止授权被共享或越权使用。
-Licenses control permissions across three tiers (free / pro / enterprise), opening GPU count, deployment nodes, model size, and watermark capabilities per tier. Licenses are bound to the device; switching machines requires re-authorization.
-
-**4. 水印追踪 / Watermark tracing**
-支持对生成内容添加水印，用于追踪内容来源、防止盗用与二次分发。
-Adds watermarks to generated content to trace its origin and deter misuse and redistribution.
-
-**5. 高性能 / High performance**
-支持 GPU 加速、多卡并行、多节点部署，满足大模型在高并发、大规模场景下的推理性能需求。
-Supports GPU acceleration, multi-card parallelism, and multi-node deployment for high-concurrency, large-scale inference.
-
-**6. 智能加载 / Smart loading**
-推理时仅还原正在使用的部分，显著降低内存占用，让更大体量的模型在有限资源下也能稳定运行。
-During inference, only the parts actually in use are restored, sharply reducing memory so larger models run on limited resources.
-
-**7. 跨平台 / Cross-platform**
-支持 Windows、macOS、Linux 三大平台，一套方案覆盖主流开发与部署环境。
-Runs on Windows, macOS, and Linux — one solution for mainstream development and deployment environments.
-
-**8. 易集成 / Easy integration**
-提供命令行工具、图形界面与 Python SDK 三种使用方式，可轻松嵌入训练脚本、CI/CD 流水线与 Docker 部署。
-Offers CLI, GUI, and a Python SDK, easily embedded into training scripts, CI/CD pipelines, and Docker deployments.
-
-**9. 内容不可辨识 / Content obfuscation**
-加密后的模型不再以明文形式存在，文件名也采用哈希等无意义命名——从内容到名称都无法判断其原本是什么模型，难以被他人分析或定位价值。即使文件被获取，也无法直接使用或还原。
-Encrypted models no longer exist as plaintext, and file names use meaningless hashes — neither the content nor the name reveals what the model is. Even if obtained, the file cannot be used or restored directly.
-
-### 为什么模型需要保护 / Why Protect Models
+## 为什么模型需要保护 / Why Protect Models
 
 - **投入巨大 / Huge investment**：大模型的训练与微调需要大量算力、数据与时间，模型文件是开发者与企业的核心资产。
   Training and fine-tuning a large model demands enormous compute, data, and time; the model file is the core asset.
@@ -65,73 +20,10 @@ Encrypted models no longer exist as plaintext, and file names use meaningless ha
 - **授权容易失控 / Hard to control authorization**：缺乏有效的授权管理，模型可能被越权部署或超出约定范围使用。
   Without effective authorization management, models may be deployed beyond the agreed scope.
 
-### 适用人群 / Who It's For
+## 产品定位 / Positioning
 
-- **AI 开发者 / AI developers**：训练、微调模型后，需要保护模型资产、防止被复制盗用。
-- **企业 / Enterprises**：需要对模型资产进行授权分发，按权限控制使用范围与期限。
-- **算力服务商 / Compute providers**：需要为企业客户提供定制化的模型保护与授权方案。
-
-### 支持范围 / Supported Scope
-
-- **模型类型 / Model formats**：支持 PyTorch（.pt / .pth / .bin）、ONNX（.onnx）、GGUF（.gguf）等主流 AI 模型格式。
-  Supports PyTorch (.pt / .pth / .bin), ONNX (.onnx), GGUF (.gguf), and more.
-- **运行环境 / Platforms**：Windows、macOS、Linux 三大平台。
-  Windows, macOS, and Linux.
-- **部署方式 / Deployment**：本机、服务器、Docker 容器均可。
-  Local machines, servers, and Docker containers.
-- **调用接口 / Interfaces**：推理服务兼容主流调用接口，可直接接入现有业务。
-  The inference service is compatible with mainstream calling interfaces for easy integration.
-
-### 典型场景 / Typical Scenarios
-
-1. **训练完成后立即加密 / Encrypt right after training**：训练或微调完成后，一条命令完成加密，防止模型文件在存储与传输中被窃取。
-   Encrypt with a single command right after training or fine-tuning, preventing theft during storage and transfer.
-2. **加密模型安全部署 / Secure deployment of encrypted models**：加密后的模型直接部署为推理服务，运行时内存还原、全程不落盘。
-   Deploy encrypted models directly as an inference service; restoration happens in memory with nothing written to disk.
-3. **模型授权分发 / Authorized distribution**：将加密模型分发给客户或合作方，通过许可证控制使用权限与期限。
-   Distribute encrypted models to customers or partners, controlling permissions and duration via licenses.
-
-## 🎯 版本说明 / Editions
-
-| 版本 / Edition | 仓库 / Repo | 说明 / Description |
-|------|------|------|
-| **社区版 Community**（FreePersonal） | [aegis-crypto-Community](https://github.com/tcef/aegis-crypto-Community) | 免费开放：加密、解密、部署推理等核心能力 / Free: core encryption, decryption & inference deployment |
-| **专业版 Pro**（ProPersonal） | [aegis-crypto-pro](https://github.com/tcef/aegis-crypto-pro)（私有） | 高级算法、GPU 加速、多节点部署、优先支持 / Advanced algorithms, GPU acceleration, multi-node deployment, priority support |
-| **企业版 Enterprise**（ComputeProvider） | [aegis-crypto-Enterprise](https://github.com/tcef/aegis-crypto-Enterprise)（私有） | 算力服务商定制，完整功能与专属支持 / Compute-provider custom, full features & dedicated support |
-
-本仓库公开发布**社区版**。专业版 / 企业版面向付费客户定向发布，升级无需重装（导入许可证即可生效）。
-This repository publicly releases the **Community Edition**. Pro / Enterprise are distributed to paying customers; upgrading requires no reinstall (import a license to activate).
-
-## 🔄 升级指南 / Upgrade Guide
-
-免费版可随时升级到专业版或企业版，许可证、配置与已加密数据全部原样保留。
-You can upgrade from Community to Pro or Enterprise at any time; your license, configuration, and encrypted data are all preserved.
-
-### 方式一：只导入许可证（多数情况，无需重装）/ Option 1: Import a license (most cases, no reinstall)
-
-以下需求，只需在「许可证」页面导入开发者签发的许可证文件即可，客户端无需更换：
-For these needs, just import the license file issued by the developer on the "License" page — no need to replace the client:
-
-- 使用更大体量的模型 / Use larger models
-- 使用更多 GPU 卡 / Use more GPU cards
-- 去除生成内容中的水印 / Remove the watermark from generated content
-- 部署到服务器（多节点）/ Deploy to servers (multi-node)
-- 续费或调整使用档位 / Renew or change your tier
-
-### 方式二：下载对应版本客户端（需要高级算法 / 多卡并行时）/ Option 2: Download the matching client (only for advanced algorithms / multi-card parallelism)
-
-免费版客户端内置的是基础加密能力。若你需要以下能力，需下载专业版或企业版客户端：
-The Community client ships the core encryption capabilities. For the following, download the Pro or Enterprise client:
-
-- 更多高级加密算法 / More advanced encryption algorithms
-- 多卡并行计算 / Multi-card parallel computation
-
-下载地址 / Download（私有仓库，需授权 / private, authorization required）:
-- 专业版 Pro：[aegis-crypto-pro](https://github.com/tcef/aegis-crypto-pro)
-- 企业版 Enterprise：[aegis-crypto-Enterprise](https://github.com/tcef/aegis-crypto-Enterprise)
-
-步骤 / Steps：从对应仓库下载客户端 → 解压后用新客户端替换原客户端（只需替换一个程序文件）→ 原许可证、配置、数据全部保留，启动即自动识别。
-Download the client from the corresponding repo → extract and replace the original client (only one program file) → your license, configuration, and data are all kept, and it is recognized automatically on startup.
+大模型从训练、微调到上线，需要投入大量算力、数据与时间，模型文件本身即是企业与开发者的核心资产。然而模型文件一旦被拷贝或泄露，投入即付诸东流。AEGIS 是一款面向 **AI 模型资产安全保护** 的工具，通过加密保护、安全部署与授权管理，让模型资产从存储、传输到部署的**全链路**都处于保护之下，防止未授权访问、复制与盗用。
+Training, fine-tuning, and shipping a large model demands enormous compute, data, and time; the model file itself is the core asset. AEGIS is an **AI model asset security protection** tool that keeps that asset protected across storage, transfer, and deployment — against unauthorized access, copying, and theft.
 
 ## 🚀 快速开始 / Quick Start
 
@@ -208,7 +100,7 @@ After extracting, launch the graphical interface (same login session; the CLI ca
 AEGIS 提供智能加密与标准加密两种方式，均采用相同的加密算法与密钥保护，均支持硬件绑定。
 AEGIS offers smart encryption and standard encryption. Both use the same encryption algorithms and key protection, and both support hardware binding.
 
-**推荐统一使用智能加密 + 智能部署**：部署时按需还原正在使用的片段、用后即释放，内存占用更低，并支持按部署环境选择加载模式（strict / pinned / resident）。
+**推荐统一使用智能加密 + 智能部署**：部署时仅还原正在使用的片段、用后即释放，内存占用更低，并支持按部署环境选择加载模式（strict / pinned / resident）。
 **Smart encryption + smart deployment is recommended for everyone**: only the parts in use are restored during deployment and released afterwards, with lower memory usage and selectable loading modes (strict / pinned / resident).
 
 标准加密仅在快速验证、或对加密耗时敏感时作为备选使用。
@@ -216,7 +108,7 @@ Standard encryption is a fallback for quick validation or when encryption time i
 
 | 对比项 / Item | 智能加密 ⭐ 推荐默认 / Smart ⭐ recommended | 标准加密（备选）/ Standard (fallback) |
 |---|---|---|
-| 部署时内存占用 / Deploy memory | 低（按需加载）/ Low (on-demand) | 高（整体载入）/ High (loaded whole) |
+| 部署时内存占用 / Deploy memory | 低（局部加载）/ Low (partial) | 高（整体载入）/ High (loaded whole) |
 | 加载模式 / Loading modes | strict / pinned / resident 三档 / 3 modes | 不支持 / Not supported |
 | 加密 / 解密速度 / Encrypt/decrypt speed | 稍慢（需建立索引）/ Slightly slower (indexing) | 快 / Fast |
 
@@ -255,8 +147,8 @@ curl http://127.0.0.1:11434/v1/models
 ./aegis serve-stop    # 或前台 Ctrl+C，或在 UI 部署页点「停止」/ or Ctrl+C in the foreground, or the Stop button on the UI Deploy page
 ```
 
-> 部署机需 Python ≥ 3.9，并安装发布包 `python/` 目录内的组件（核心组件必装、加速组件推荐），详见包内《安装说明》。加速组件安装后加载更快、内存占用更低；未安装时自动回退，功能与安全性不变。
-> The deploy machine needs Python ≥ 3.9 and the components in the release `python/` directory (core component required, accelerator recommended); see the bundled install guide. With the accelerator, loading is faster and memory usage lower; without it the system falls back automatically with no change in function or security.
+> 部署机需 Python ≥ 3.10，并安装发布包 `python/` 目录内的组件（核心组件必装、加速组件推荐），详见包内《安装说明》。加速组件安装后加载更快、内存占用更低；未安装时自动回退，功能与安全性不变。
+> The deploy machine needs Python ≥ 3.10 and the components in the release `python/` directory (core component required, accelerator recommended); see the bundled install guide. With the accelerator, loading is faster and memory usage lower; without it the system falls back automatically with no change in function or security.
 
 ### GPU 部署（可选）/ GPU Deployment (optional)
 
@@ -278,6 +170,141 @@ For multi-file SafeTensors models, we recommend converting to a standard GGUF fi
   --generate-key ~/aegis_models/<模型>.keywrap \
   --quantization q4_k_m --force
 ```
+
+## 核心能力 / Core Capabilities
+
+**1. 模型资产加密保护 / Model encryption**
+对 AI 模型文件进行加密。加密后的模型无法被未授权方读取、加载或使用——即使文件被拷贝或窃取，没有密钥也无法还原。从源头杜绝模型资产的盗用与泄露。
+Encrypts model files so unauthorized parties cannot read, load, or use them — even if copied, the model cannot be restored without the key.
+
+**2. 安全部署与推理 / Secure deployment & inference**
+加密后的模型可直接交给推理服务加载，运行时在内存中完成还原、不写入磁盘，避免部署环节的泄露风险。推理服务兼容主流调用接口，可直接接入现有业务。
+Encrypted models load directly into the inference service; restoration happens in memory without touching disk. The service is compatible with mainstream calling interfaces.
+
+**3. 授权分级管理 / License & tiering**
+通过许可证控制使用权限，分为免费版、专业版、企业版三档，按档位开放 GPU 数量、部署节点、模型体量、水印等能力。许可证绑定设备，换机需重新授权，有效防止授权被共享或越权使用。并可对解密还原设置管理员授权，还原为原始文件需经管理员授权。
+Licenses control permissions across three tiers (free / pro / enterprise), opening GPU count, deployment nodes, model size, and watermark capabilities per tier. Licenses are bound to the device; switching machines requires re-authorization. Restoration can also require administrator authorization, so the model is restored to its original form only with the administrator's approval.
+
+**4. 水印追踪 / Watermark tracing**
+支持对生成内容添加水印，用于追踪内容来源、防止盗用与二次分发。
+Adds watermarks to generated content to trace its origin and deter misuse and redistribution.
+
+**5. 高性能 / High performance**
+支持 GPU 加速、多卡并行、多节点部署，满足大模型在高并发、大规模场景下的推理性能需求。
+Supports GPU acceleration, multi-card parallelism, and multi-node deployment for high-concurrency, large-scale inference.
+
+**6. 智能加载 / Smart loading**
+推理时仅还原正在使用的部分，显著降低内存占用，让更大体量的模型在有限资源下也能稳定运行。
+During inference, only the parts actually in use are restored, sharply reducing memory so larger models run on limited resources.
+
+**7. 跨平台 / Cross-platform**
+支持 Windows、macOS、Linux 三大平台，一套方案覆盖主流开发与部署环境。
+Runs on Windows, macOS, and Linux — one solution for mainstream development and deployment environments.
+
+**8. 易集成 / Easy integration**
+提供命令行工具、图形界面与 Python SDK 三种使用方式，可轻松嵌入训练脚本、CI/CD 流水线与 Docker 部署。
+Offers CLI, GUI, and a Python SDK, easily embedded into training scripts, CI/CD pipelines, and Docker deployments.
+
+**9. 内容不可辨识 / Content obfuscation**
+加密后的模型不再以明文形式存在，文件名也采用哈希等无意义命名——从内容到名称都无法判断其原本是什么模型，难以被他人分析或定位价值。即使文件被获取，也无法直接使用或还原。
+Encrypted models no longer exist as plaintext, and file names use meaningless hashes — neither the content nor the name reveals what the model is. Even if obtained, the file cannot be used or restored directly.
+
+## 🎯 核心特性 / Key Features
+
+### ✅ 安全可靠 / Secure & Reliable
+- **完整性验证 / Integrity verification**：SHA-256 哈希验证，确保解密后文件完整无损 / SHA-256 hash verification ensures the decrypted file is intact
+- **中断恢复 / Interruption recovery**：支持 Ctrl+C 安全中断，自动清理临时文件 / Safe Ctrl+C interruption with automatic temp-file cleanup
+- **密钥保护 / Key protection**：密钥经密码包装加密保存，支持硬件绑定 / Keys are password-wrapped and can be hardware-bound
+
+### ✅ 性能优异 / High Performance
+- **高速加解密 / Fast**：AES-256-GCM 硬件加速 / AES-256-GCM with hardware acceleration
+- **大文件支持 / Large files**：轻松处理 GB 级模型文件 / Easily handles multi-GB model files
+- **跨平台 / Cross-platform**：Windows、macOS、Linux 全平台支持 / Windows, macOS, Linux
+
+### ✅ 易于集成 / Easy to Integrate
+- **一行命令 / One command**：无需 SDK，无需依赖 / No SDK, no dependencies
+- **无缝集成 / Seamless**：轻松嵌入训练脚本、Docker、CI/CD / Fits training scripts, Docker, CI/CD
+- **一键部署 / One-click deploy**：加密产物直接交给推理服务安全加载 / Encrypted artifacts load directly into the inference service
+
+## 📊 性能数据 / Performance
+
+以下为社区版在常见环境下的参考耗时（实际速度受硬件与文件特性影响）：
+Reference timings for the Community Edition on a common setup (actual speed depends on hardware and file characteristics):
+
+| 文件大小 / File size | 加密耗时 / Encrypt | 解密耗时 / Decrypt |
+|---------|---------|---------|
+| 1 MB    | 7 ms    | 1 ms    |
+| 100 MB  | 569 ms  | 383 ms  |
+| 1 GB    | 6.8 s   | -       |
+
+*测试环境 / Test env：Ubuntu 22.04，Intel i7-10700，16 GB RAM*
+
+## 🎯 版本说明 / Editions
+
+| 版本 / Edition | 仓库 / Repo | 说明 / Description |
+|------|------|------|
+| **社区版 Community** | [aegis-crypto-Community](https://github.com/tcef/aegis-crypto-Community) | 免费开放：加密、解密、部署推理等核心能力 / Free: core encryption, decryption & inference deployment |
+| **专业版 Pro** | 私有 / Private | 高级算法、GPU 加速、多节点部署、优先支持 / Advanced algorithms, GPU acceleration, multi-node deployment, priority support |
+| **企业版 Enterprise** | 私有 / Private | 算力服务商定制，完整功能与专属支持 / Compute-provider custom, full features & dedicated support |
+
+本仓库公开发布**社区版**。专业版 / 企业版面向付费客户定向发布，升级无需重装（导入许可证即可生效）。
+This repository publicly releases the **Community Edition**. Pro / Enterprise are distributed to paying customers; upgrading requires no reinstall (import a license to activate).
+
+## 🔄 升级指南 / Upgrade Guide
+
+免费版可随时升级到专业版或企业版，许可证、配置与已加密数据全部原样保留。
+You can upgrade from Community to Pro or Enterprise at any time; your license, configuration, and encrypted data are all preserved.
+
+### 方式一：只导入许可证（多数情况，无需重装）/ Option 1: Import a license (most cases, no reinstall)
+
+以下需求，只需在「许可证」页面导入开发者签发的许可证文件即可，客户端无需更换：
+For these needs, just import the license file issued by the developer on the "License" page — no need to replace the client:
+
+- 使用更大体量的模型 / Use larger models
+- 使用更多 GPU 卡 / Use more GPU cards
+- 去除生成内容中的水印 / Remove the watermark from generated content
+- 部署到服务器（多节点）/ Deploy to servers (multi-node)
+- 续费或调整使用档位 / Renew or change your tier
+
+### 方式二：下载对应版本客户端（需要高级算法 / 多卡并行时）/ Option 2: Download the matching client (only for advanced algorithms / multi-card parallelism)
+
+免费版客户端内置的是基础加密能力。若你需要以下能力，需下载专业版或企业版客户端：
+The Community client ships the core encryption capabilities. For the following, download the Pro or Enterprise client:
+
+- 更多高级加密算法 / More advanced encryption algorithms
+- 多卡并行计算 / Multi-card parallel computation
+
+下载方式 / Download：订阅后由我们提供对应版本的获取方式。
+After subscribing, we provide the download for the corresponding edition.
+
+步骤 / Steps：从对应仓库下载客户端 → 解压后用新客户端替换原客户端（只需替换一个程序文件）→ 原许可证、配置、数据全部保留，启动即自动识别。
+Download the client from the corresponding repo → extract and replace the original client (only one program file) → your license, configuration, and data are all kept, and it is recognized automatically on startup.
+
+## 适用人群 / Who It's For
+
+- **AI 开发者 / AI developers**：训练、微调模型后，需要保护模型资产、防止被复制盗用。
+- **企业 / Enterprises**：需要对模型资产进行授权分发，按权限控制使用范围与期限。
+- **算力服务商 / Compute providers**：需要为企业客户提供定制化的模型保护与授权方案。
+
+## 支持范围 / Supported Scope
+
+- **模型类型 / Model formats**：支持 PyTorch（.pt / .pth / .bin）、ONNX（.onnx）、GGUF（.gguf）等主流 AI 模型格式。
+  Supports PyTorch (.pt / .pth / .bin), ONNX (.onnx), GGUF (.gguf), and more.
+- **运行环境 / Platforms**：Windows、macOS、Linux 三大平台。
+  Windows, macOS, and Linux.
+- **部署方式 / Deployment**：本机、服务器、Docker 容器均可。
+  Local machines, servers, and Docker containers.
+- **调用接口 / Interfaces**：推理服务兼容主流调用接口，可直接接入现有业务。
+  The inference service is compatible with mainstream calling interfaces for easy integration.
+
+## 典型场景 / Typical Scenarios
+
+1. **训练完成后立即加密 / Encrypt right after training**：训练或微调完成后，一条命令完成加密，防止模型文件在存储与传输中被窃取。
+   Encrypt with a single command right after training or fine-tuning, preventing theft during storage and transfer.
+2. **加密模型安全部署 / Secure deployment of encrypted models**：加密后的模型直接部署为推理服务，运行时内存还原、全程不落盘。
+   Deploy encrypted models directly as an inference service; restoration happens in memory with nothing written to disk.
+3. **模型授权分发 / Authorized distribution**：将加密模型分发给客户或合作方，通过许可证控制使用权限与期限。
+   Distribute encrypted models to customers or partners, controlling permissions and duration via licenses.
 
 ## 📖 集成示例 / Integration Examples
 
@@ -377,7 +404,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: '3.10'
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -403,6 +430,23 @@ jobs:
             model_encrypted/
             key.keywrap
 ```
+
+## 🔧 技术细节 / Technical Details
+
+### 支持的加密算法 / Supported algorithms
+- **AES-256-GCM**（默认 / default）
+- **ChaCha20-Poly1305**
+- 专业版 / Pro：更多高级算法选项（订阅后可见）/ More advanced algorithm options (available after subscription)
+
+### 完整性验证 / Integrity verification
+- 使用 SHA-256 哈希算法 / Uses SHA-256 hashing
+- 加密时计算原始文件哈希 / Computes the original file hash on encryption
+- 解密时自动验证文件完整性 / Verifies integrity automatically on decryption
+
+### 中断恢复机制 / Interruption recovery
+- 临时文件保护 / Temp-file protection
+- Ctrl+C 信号处理 / Ctrl+C signal handling
+- 自动清理临时文件 / Automatic temp-file cleanup
 
 ## ❓ 常见问题 / FAQ
 
@@ -442,59 +486,12 @@ jobs:
 
 **A:** 社区版免费开放加密、解密、部署推理等核心能力。专业版 Pro 额外提供：
 **A:** The Community Edition is free for core encryption, decryption, and inference deployment. Pro additionally offers:
-- XChaCha20-Poly1305、AES-GCM-SIV 等高级算法 / Advanced algorithms such as XChaCha20-Poly1305, AES-GCM-SIV
+- 更多高级算法选项 / More advanced algorithm options
 - GPU 加速（CUDA/OpenCL）/ GPU acceleration (CUDA/OpenCL)
 - 多节点部署 / Multi-node deployment
 - 优先技术支持 / Priority support
 
 访问 https://aegis-crypto.com/pro 了解更多。 / Visit https://aegis-crypto.com/pro to learn more.
-
-## 🎯 核心特性 / Key Features
-
-### ✅ 安全可靠 / Secure & Reliable
-- **完整性验证 / Integrity verification**：SHA-256 哈希验证，确保解密后文件完整无损 / SHA-256 hash verification ensures the decrypted file is intact
-- **中断恢复 / Interruption recovery**：支持 Ctrl+C 安全中断，自动清理临时文件 / Safe Ctrl+C interruption with automatic temp-file cleanup
-- **密钥保护 / Key protection**：密钥经密码包装加密保存，支持硬件绑定 / Keys are password-wrapped and can be hardware-bound
-
-### ✅ 性能优异 / High Performance
-- **高速加解密 / Fast**：AES-256-GCM 硬件加速 / AES-256-GCM with hardware acceleration
-- **大文件支持 / Large files**：轻松处理 GB 级模型文件 / Easily handles multi-GB model files
-- **跨平台 / Cross-platform**：Windows、macOS、Linux 全平台支持 / Windows, macOS, Linux
-
-### ✅ 易于集成 / Easy to Integrate
-- **一行命令 / One command**：无需 SDK，无需依赖 / No SDK, no dependencies
-- **无缝集成 / Seamless**：轻松嵌入训练脚本、Docker、CI/CD / Fits training scripts, Docker, CI/CD
-- **一键部署 / One-click deploy**：加密产物直接交给推理服务安全加载 / Encrypted artifacts load directly into the inference service
-
-## 📊 性能数据 / Performance
-
-以下为社区版在常见环境下的参考耗时（实际速度受硬件与文件特性影响）：
-Reference timings for the Community Edition on a common setup (actual speed depends on hardware and file characteristics):
-
-| 文件大小 / File size | 加密耗时 / Encrypt | 解密耗时 / Decrypt |
-|---------|---------|---------|
-| 1 MB    | 7 ms    | 1 ms    |
-| 100 MB  | 569 ms  | 383 ms  |
-| 1 GB    | 6.8 s   | -       |
-
-*测试环境 / Test env：Ubuntu 22.04，Intel i7-10700，16 GB RAM*
-
-## 🔧 技术细节 / Technical Details
-
-### 支持的加密算法 / Supported algorithms
-- **AES-256-GCM**（默认 / default）
-- **ChaCha20-Poly1305**
-- 专业版 / Pro：XChaCha20-Poly1305、AES-GCM-SIV、国密 SM2/SM3/SM4 / Chinese SM2/SM3/SM4
-
-### 完整性验证 / Integrity verification
-- 使用 SHA-256 哈希算法 / Uses SHA-256 hashing
-- 加密时计算原始文件哈希 / Computes the original file hash on encryption
-- 解密时自动验证文件完整性 / Verifies integrity automatically on decryption
-
-### 中断恢复机制 / Interruption recovery
-- 临时文件保护 / Temp-file protection
-- Ctrl+C 信号处理 / Ctrl+C signal handling
-- 自动清理临时文件 / Automatic temp-file cleanup
 
 ## 📝 反馈与支持 / Feedback & Support
 
