@@ -504,8 +504,8 @@ jobs:
 
 ## 📄 许可证 / License
 
-社区版 - 免费使用与分发。专业版 Pro / 企业版需商业许可，详见 https://aegis-crypto.com/pro。
-Community Edition — free to use and distribute. Pro / Enterprise require a commercial license; see https://aegis-crypto.com/pro.
+社区版 - 免费使用与分发。
+Community Edition — free to use and distribute.
 
 ---
 
