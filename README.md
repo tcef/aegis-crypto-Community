@@ -291,10 +291,10 @@ Encrypted models no longer exist as plaintext, and file names use meaningless ha
 ### ✅ 安全可靠 / Secure & Reliable
 - **完整性验证 / Integrity verification**：SHA-256 哈希验证，确保解密后文件完整无损 / SHA-256 hash verification ensures the decrypted file is intact
 - **中断恢复 / Interruption recovery**：支持 Ctrl+C 安全中断，自动清理临时文件 / Safe Ctrl+C interruption with automatic temp-file cleanup
-- **密钥保护 / Key protection**：密钥经密码包装加密保存，支持硬件绑定 / Keys are password-wrapped and can be hardware-bound
+- **密钥保护 / Key protection**：密钥加密保存，支持硬件绑定 / Keys are encrypted and can be hardware-bound
 
 ### ✅ 性能优异 / High Performance
-- **高速加解密 / Fast**：AES-256-GCM 硬件加速 / AES-256-GCM with hardware acceleration
+- **高速加解密 / Fast**：硬件加速，加解密速度快 / Hardware-accelerated for fast encryption and decryption
 - **大文件支持 / Large files**：轻松处理 GB 级模型文件 / Easily handles multi-GB model files
 - **跨平台 / Cross-platform**：Windows、macOS、Linux 全平台支持 / Windows, macOS, Linux
 
