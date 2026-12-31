@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://github.com/tcef/aegis-crypto-Community/releases/latest"><b>⬇️ 下载社区版（免费）</b></a>
+  <br>
+  <a href="https://atomgit.com/aegiscrypto/aegis-crypto-Community"><b>⬇️ 国内镜像下载（AtomGit）</b></a>
 </p>
 
 把模型文件加密后直接部署成推理服务：用到哪解到哪、明文不全量落盘、拷走的文件在别的机器上用不了。

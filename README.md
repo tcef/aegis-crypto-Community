@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://github.com/tcef/aegis-crypto-Community/releases/latest"><b>⬇️ Download the Community Edition (free)</b></a>
+  <br>
+  <a href="https://atomgit.com/aegiscrypto/aegis-crypto-Community"><b>⬇️ China mirror (AtomGit)</b></a>
 </p>
 
 > 🌍 **International Edition / 国外版** — English documentation for overseas users. For the Chinese (domestic) edition, see [README.zh-CN.md](README.zh-CN.md).
